@@ -38,22 +38,14 @@ export default async function playerProfile(request) {
     return json({ error: 'invalid_player_id' }, 400);
   }
 
-  // Obter chave da API de variável de ambiente
-  const apiKey = process.env.FREEFIRE_API_KEY;
-  if (!apiKey) {
-    console.error('FREEFIRE_API_KEY não configurada');
-    return json({ error: 'server_error' }, 500);
-  }
-
   try {
-    // Chamar API do Free Fire Community
-    // Endpoint padrão: https://api.freefirecommunity.com/player/{region}/{playerId}
+    // Chamar API Gratuita de Free Fire (API comunitária não oficial)
+    // Base: https://freefiinfo-zy91.onrender.com (100% gratuita)
     const response = await fetch(
-      `https://api.freefirecommunity.com/player/BR/${playerId}`,
+      `https://freefiinfo-zy91.onrender.com/api/player/${playerId}`,
       {
         method: 'GET',
         headers: {
-          'Authorization': `Bearer ${apiKey}`,
           'Content-Type': 'application/json'
         },
         timeout: 10000
