@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Atendimento — prévia</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="atendimento.css">
+</head>
+<body class="conversation-page">
+<div class="conversation-shell funnel-grid bg-background text-foreground">
+  <div class="pointer-events-none fixed inset-0 bg-funnel-glow"></div>
+  <div class="corner-stripe corner-stripe-top"></div>
+  <div class="corner-stripe corner-stripe-bottom"></div>
+  <header class="conversation-header">
+    <div class="conversation-profile">
+      <img src="../images/misticoff-avatar.jpg" alt="" class="avatar header-avatar">
+      <div><h1>@misticoff_oficial</h1><p class="profile-status"><span aria-hidden="true"></span> Atendimento automático · prévia</p></div>
+    </div>
+  </header>
+  <main class="conversation-scroll" id="conversation-scroll" tabindex="0" aria-label="Conversa demonstrativa">
+    <div class="conversation-content" id="messages" role="log" aria-live="polite">
+      <article class="visitor-bubble" id="summary">
+        <p class="summary-label">Resumo local das respostas</p>
+        <p>Olá, equipe @misticoff_oficial.</p>
+        <div id="summary-answers"></div>
+        <p class="summary-note">Prévia · respostas não enviadas</p>
+      </article>
+      <div class="assistant-row">
+        <img src="../images/misticoff-avatar.jpg" alt="" class="avatar message-avatar">
+        <div class="assistant-bubble">Pronto para conhecer os requisitos do Verificado? 🔴 O questionário informa seus interesses. A avaliação e a aprovação do selo oficial são realizadas pela Garena.</div>
+      </div>
+      <div class="assistant-row">
+        <img src="../images/misticoff-avatar.jpg" alt="" class="avatar message-avatar">
+        <div class="assistant-bubble audio-bubble">
+          <h2>ESTÁ PREPARADO?</h2>
+          <audio controls preload="metadata" src="media/orientacao.wav" aria-label="Mensagem demonstrativa sobre o programa oficial"></audio>
+        </div>
+      </div>
+      <section id="next-message" class="next-sequence" hidden aria-label="Orientações sobre o programa">
+        <article class="visitor-bubble short-visitor">Sim, quero conhecer os requisitos.</article>
+        <div class="assistant-row">
+          <img src="../images/misticoff-avatar.jpg" alt="" class="avatar message-avatar">
+          <div class="assistant-bubble">O programa de criadores do Free Fire pode oferecer benefícios aos participantes aprovados, conforme as regras e a categoria de cada criador. O selo oficial é concedido pela Garena.</div>
+        </div>
+        <div class="assistant-row">
+          <img src="../images/misticoff-avatar.jpg" alt="" class="avatar message-avatar">
+          <div class="assistant-bubble">Veja como funciona a candidatura ao programa oficial. 👇</div>
+        </div>
+        <div class="assistant-row">
+          <img src="../images/misticoff-avatar.jpg" alt="" class="avatar message-avatar">
+          <div class="assistant-bubble audio-bubble video-bubble">
+            <h2>COMO FUNCIONA O PROGRAMA OFICIAL</h2>
+            <video controls preload="metadata" playsinline src="media/guia-oficial.webm" aria-label="Vídeo informativo sobre requisitos, candidatura e avaliação"></video>
+          </div>
+        </div>
+        <div class="assistant-row">
+          <img src="../images/misticoff-avatar.jpg" alt="" class="avatar message-avatar">
+          <div class="assistant-bubble audio-bubble"><h2>ORIENTAÇÕES SOBRE A CANDIDATURA</h2><audio controls preload="metadata" src="media/orientacao-2.wav" aria-label="Orientações sobre candidatura"></audio></div>
+        </div>
+        <div class="assistant-row">
+          <img src="../images/misticoff-avatar.jpg" alt="" class="avatar message-avatar">
+          <div class="assistant-bubble"><h2 class="info-title">REQUISITOS DO PROGRAMA</h2><p>O processo avalia a criação de conteúdo, a presença nas redes sociais e os critérios vigentes do programa.</p><a class="official-link" href="https://www.freefiremania.com.br/ffcp-garena-free-fire.html" target="_blank" rel="noopener noreferrer">Consultar o guia de requisitos do FFCP</a></div>
+        </div>
+        <div class="assistant-row">
+          <img src="../images/misticoff-avatar.jpg" alt="" class="avatar message-avatar">
+          <div class="assistant-bubble"><h2 class="info-title">INSCRIÇÃO E AVALIAÇÃO</h2><p>Acompanhe a abertura do formulário de candidatura. A plataforma avalia o perfil e decide a aprovação.</p></div>
+        </div>
+        <div class="assistant-row">
+          <img src="../images/misticoff-avatar.jpg" alt="" class="avatar message-avatar">
+          <div class="assistant-bubble"><h2 class="info-title">CUIDADOS COM A CONTA</h2><p>Consulte as informações diretamente nos canais oficiais. Proteja seus dados de acesso e verifique as condições antes de realizar pagamentos.</p></div>
+        </div>
+        <div class="assistant-row">
+          <img src="../images/misticoff-avatar.jpg" alt="" class="avatar message-avatar">
+          <div class="assistant-bubble audio-bubble"><h2>ÚLTIMA MENSAGEM</h2><audio controls preload="metadata" src="media/orientacao-3.wav" aria-label="Mensagem final sobre aprovação oficial"></audio></div>
+        </div>
+        <div class="assistant-row">
+          <img src="../images/misticoff-avatar.jpg" alt="" class="avatar message-avatar">
+          <div class="assistant-bubble">A próxima tela demonstra a consulta de ID. A avaliação oficial continua sendo feita pela Garena. 👇</div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="conversation-footer">
+    <div class="conversation-buttons">
+      <button type="button" class="primary-action" id="continue">SIM, QUERO CONHECER OS REQUISITOS</button>
+      <a class="secondary-action" href="../">NÃO, OBRIGADO</a>
+    </div>
+    <div class="conversation-buttons next-buttons" id="next-buttons" hidden><a class="primary-action" href="../verify/">TESTAR CONSULTA DE ID →</a></div>
+  </footer>
+</div>
+<script src="atendimento.js" defer></script>
+<script src="../presence.js" defer></script>
+</body>
+</html>

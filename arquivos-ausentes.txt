@@ -1,0 +1,16 @@
+admin-0ma2gHIc.js
+backredirect-LWUjkWIM.js
+chat-CVC8qxue.js
+checkout-bWLOOVdC.js
+entrega-DeJPd0JQ.js
+oferta-EULVclW0.js
+privacidade-CGMQv_bF.js
+routes-DJ7LAi8J.js
+upsell-CEW8hDb0.js
+upsell-antifraude-D6ahLfYB.js
+upsell-blindagem-B0ae8HbB.js
+upsell-fila-Bedoaahq.js
+upsell-proxy-Dq4wY_ka.js
+upsell-sync-BH67Ag2j.js
+upsell-unlock-D0SH1q3X.js
+verify-BDXLanb0.js

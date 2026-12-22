@@ -1,0 +1,50 @@
+.verify-main { max-width:760px; margin:0 auto; padding:64px 20px 36px; text-align:center; }
+.verify-heading { margin-bottom:35px; }
+.step-badge { width:36px;height:36px;display:grid;place-items:center;background:#ff003c;color:#fff;font-size:18px;font-weight:900;border-radius:50%;margin:0 auto 16px; }
+.verify-heading h1 { color:#f4f5fb;font-size:clamp(38px,7vw,72px);font-weight:1000;font-style:italic;line-height:.94;letter-spacing:-2px; }
+.verify-heading h1 span { color:#ff003c; }
+.verify-heading p { max-width:360px;margin:20px auto 0;color:#a9b4c4;font-size:16px;line-height:1.5; }
+.verify-card { width:min(100%,680px);margin:auto;padding:28px;border:1px solid #29313d;border-radius:24px;background:rgba(4,6,8,.95);text-align:left; }
+.verify-label { display:flex;align-items:center;gap:12px;font-weight:900;font-size:12px;color:#a9b4c4;margin-bottom:20px; }
+.verify-icon { display:grid;place-items:center;width:38px;height:38px;border:1px solid #820023;border-radius:50%;background:#ff003c15;color:#ff003c;font-size:20px; }
+.verify-number { margin-left:auto;color:#ff003c;letter-spacing:2px; }
+.verify-card input { width:100%;min-height:64px;text-align:center;color:white;background:#030405;border:2px solid #394351;border-radius:18px;padding:12px;font-size:15px;font-weight:800; }
+.verify-card input:focus { outline:2px solid #ff003c;outline-offset:2px; }
+.verify-card input::placeholder { color:#7a8494; }
+.verify-hint { font-size:11px;color:#a9b4c4;margin:8px 0 16px;text-align:center; }
+.verify-submit { width:100%;min-height:56px;display:flex;align-items:center;justify-content:space-between;background:#ff003c;color:white;border-radius:20px;padding:16px 24px;font-weight:900;font-style:italic;box-shadow:0 0 22px #ff003c50;cursor:pointer; }
+.verify-result { margin-top:18px;padding:16px;border:1px solid #384350;border-radius:15px;background:#0d1119;font-size:14px;line-height:1.5; }
+.verify-result[hidden] { display:none; }
+.verify-result p { margin-top:7px;color:#aab5c6; }
+.verify-result a,.verify-back { display:inline-block;margin-top:12px;color:#ff315b;font-weight:700; }
+.verify-footer { color:#8590a1;font-size:11px;font-weight:800;margin:55px auto 0; }
+.verify-back { font-size:13px; }
+@media(max-width:540px){.verify-main{padding:45px 16px 25px;}.verify-heading h1{letter-spacing:-1px;}.verify-card{padding:18px;border-radius:20px;}.verify-card input{font-size:12px;min-height:56px;}.verify-footer{margin-top:36px;}}
+.result-details { border:1px solid #394351;border-radius:16px;overflow:hidden;margin-bottom:17px; }
+.result-details div { display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;font-size:14px; }
+.result-details div+div { border-top:1px solid #29313d; }
+.result-details dt { color:#a9b4c4; }
+.result-details dd { font-weight:800;text-align:right; }
+.result-explanation { color:#aab5c6;font-size:14px;line-height:1.5;margin-bottom:18px; }
+.player-profile { overflow:hidden;border:1px solid #394351;border-radius:18px;background:#080b10;margin-bottom:18px; }
+.player-banner { min-height:90px;padding:12px;background:linear-gradient(126deg,#14060a 0%,#280b18 50%,#090c13 100%);display:flex;justify-content:flex-end;align-items:flex-start; }
+.sample-label { background:#0b0b0f;border:1px solid #e80039;border-radius:999px;padding:5px 9px;color:#ff648a;font-size:10px;font-weight:900; }
+.player-identity { display:flex;gap:14px;align-items:center;padding:0 16px 15px;position:relative;margin-top:-22px; }
+.player-avatar { display:grid;place-items:center;flex:none;width:64px;height:64px;background:#141822;border:2px solid #ed003c;border-radius:18px;color:#f8f9fc;font-size:30px;font-weight:900;box-shadow:0 0 13px #ff003c33; }
+.player-identity h2 { margin-top:20px;font-size:20px;font-weight:900;color:#f1f4fa;line-height:1.2; }
+.player-identity p { font-size:12px;color:#aab5c6;margin-top:4px; }
+.player-stats { display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #29313d; }
+.player-stats div { padding:15px 8px;text-align:center; }
+.player-stats div+div { border-left:1px solid #29313d; }
+.player-stats dt { color:#a9b4c4;font-size:11px; }
+.player-stats dd { font-size:21px;font-weight:900;color:#f4f5fb;margin-top:4px; }
+@media(max-width:540px){.player-avatar{width:53px;height:53px;}.player-identity h2{font-size:17px;}.player-identity p{font-size:11px;}.player-stats dd{font-size:17px;}}
+
+/* Selo Oficial da Garena */
+.garena-seal { position:absolute;top:-8px;right:12px;width:70px;height:70px;background:radial-gradient(circle,#ff003c 0%,#cc002e 100%);border:3px solid #fff;border-radius:50%;display:grid;place-items:center;box-shadow:0 4px 12px rgba(255,0,60,0.4);z-index:10; }
+.garena-seal-inner { width:64px;height:64px;border-radius:50%;border:2px dashed #fff;display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff;text-align:center;padding:4px; }
+.garena-seal-inner small { display:block;font-size:9px;line-height:1.1; }
+
+.player-identity { position:relative; }
+.verified-badge { display:inline-flex;align-items:center;gap:6px;background:#22c55e15;border:1px solid #22c55e;border-radius:12px;padding:6px 10px;font-size:12px;font-weight:800;color:#22c55e;margin-top:8px; }
+.verified-badge:before { content:"✓"; }

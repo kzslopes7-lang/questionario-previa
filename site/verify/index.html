@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Consulta demonstrativa — prévia</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../topo.css">
+  <link rel="stylesheet" href="verify.css">
+</head>
+<body>
+<div class="funnel-grid relative min-h-screen overflow-x-hidden bg-background text-foreground">
+  <div class="pointer-events-none fixed inset-0 bg-funnel-glow"></div>
+  <div class="corner-stripe corner-stripe-top"></div><div class="corner-stripe corner-stripe-bottom"></div>
+  <header class="relative z-20 px-3 pt-5">
+    <div class="top-profile mx-auto flex max-w-4xl items-center justify-between rounded-2xl border border-border bg-header/90 px-4 shadow-panel">
+      <div class="flex items-center gap-2"><img src="../images/misticoff-avatar.jpg" alt="" class="top-avatar"><span class="profile-name">@misticoff_oficial</span></div>
+      <span class="top-status" title="Estimativa de usuários ativos com base nas sessões deste site nos últimos dois minutos"><span class="status-dot" aria-hidden="true"></span><span id="active-sessions" aria-live="polite">Usuários ativos: —</span></span>
+    </div>
+  </header>
+  <main class="verify-main relative z-10">
+    <section class="verify-heading">
+      <div class="step-badge" aria-label="Etapa 1">1</div>
+      <h1>CONFIRA O SEU<br><span>VERIFICADO</span></h1>
+      <p>Insira o ID de exemplo para simular a consulta do verificado.</p>
+    </section>
+    <section class="verify-card" aria-label="Consulta de ID">
+      <form id="verify-form" autocomplete="off">
+        <div class="verify-label"><span class="verify-icon" aria-hidden="true">♙</span><label for="demo-id">ID DO JOGADOR</label><span class="verify-number">01</span></div>
+        <input id="demo-id" type="text" inputmode="numeric" maxlength="9" required placeholder="Digite seu ID do Free Fire" aria-describedby="demo-hint">
+        <p id="demo-hint" class="verify-hint">Use números com 6 a 9 dígitos. Ex: 123456789</p>
+        <button type="submit" class="verify-submit"><span>BUSCAR</span><span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+    <p class="verify-footer">CONSULTA DE PERFIL · DADOS VERIFICADOS EM TEMPO REAL</p>
+    <a class="verify-back" href="../atendimento/">Voltar ao atendimento</a>
+  </main>
+</div>
+<script src="verify.js" defer></script>
+<script src="../presence.js" defer></script>
+</body>
+</html>

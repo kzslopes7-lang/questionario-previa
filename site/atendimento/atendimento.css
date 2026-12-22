@@ -1,0 +1,38 @@
+.conversation-page { margin:0; background:#030405; }
+.conversation-shell { min-height:100dvh; height:100dvh; display:flex; flex-direction:column; position:relative; overflow:hidden; }
+.conversation-header { position:relative; z-index:2; flex:none; padding:12px 16px 16px; }
+.conversation-profile { width:100%; max-width:896px; min-height:80px; margin:auto; display:flex; align-items:center; gap:14px; padding:12px 16px; background:rgba(3,5,7,.96); border:1px solid #29313d; border-radius:24px; }
+.conversation-profile h1 { font-size:16px; line-height:1.25; font-weight:900; color:#f2f5fa; }
+.profile-status { display:flex; align-items:center; gap:7px; color:#aab5c6; font-size:13px; margin-top:3px; }
+.profile-status span { width:8px; height:8px; border-radius:50%; background:#04c77b; box-shadow:0 0 12px #04c77b70; }
+.avatar { flex:none; border-radius:50%; object-fit:cover; border:1px solid #ef0038; }
+.header-avatar { width:48px; height:48px; }
+.message-avatar { width:32px; height:32px; }
+.conversation-scroll { position:relative; flex:1; overflow:auto; scrollbar-color:#8e8e8e #fafafa; min-height:0; }
+.conversation-content { width:min(100%, 896px); margin:auto; padding:16px 8px 36px; display:flex; flex-direction:column; gap:20px; }
+.visitor-bubble { width:min(100%,512px); align-self:flex-end; border-radius:20px; padding:18px 17px 16px; background:#ff003c; color:white; box-shadow:0 0 21px #ff003c53; font-size:14px; line-height:1.7; }
+.summary-label { font-weight:800; font-size:11px; text-transform:uppercase; opacity:.9; margin-bottom:12px; }
+.summary-question { margin-top:24px; }
+.summary-note { font-size:11px; opacity:.85; text-align:right; margin-top:12px; }
+.assistant-row { display:flex; align-items:flex-end; gap:8px; max-width:100%; }
+.assistant-row[hidden] { display:none; }
+.assistant-bubble { width:min(100%,512px); border:1px solid #29313d; border-radius:20px; padding:16px; background:rgba(4,6,8,.95); color:#f0f2f7; font-size:14px; line-height:1.6; }
+.audio-bubble { width:min(100%,544px); }
+.audio-bubble h2 { color:#ff003d; font-size:12px; font-weight:900; margin-bottom:10px; }
+.audio-bubble audio { display:block; width:100%; height:48px; }
+.official-link { display:block; color:#ff315b; margin-top:9px; font-weight:700; text-decoration:underline; }
+.conversation-footer { position:relative; z-index:2; padding:16px; background:#030507; border-top:1px solid #29313d; flex:none; }
+.conversation-buttons { max-width:896px; display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:auto; }
+.primary-action,.secondary-action { min-height:56px; display:flex; align-items:center; justify-content:center; text-align:center; border-radius:20px; padding:12px 14px; font-size:14px; font-style:italic; font-weight:900; text-decoration:none; cursor:pointer; }
+.primary-action { background:#ff003c; box-shadow:0 0 22px #ff003c45; color:white; border:1px solid #ff003c; }
+.secondary-action { background:#0c1118; color:#f4f5f7; border:1px solid #29313d; }
+@media(max-width:540px){.conversation-header{padding:8px 12px;}.conversation-profile{min-height:70px;border-radius:19px;}.conversation-profile h1{font-size:14px;}.profile-status{font-size:11px;}.conversation-content{padding:12px 12px 24px;gap:16px;}.visitor-bubble{width:88%;padding:14px;font-size:13px;}.assistant-bubble{padding:12px;font-size:13px;}.message-avatar{width:28px;height:28px;}.conversation-footer{padding:12px;}.primary-action,.secondary-action{font-size:11px;line-height:1.3;border-radius:14px;min-height:50px;}}
+
+.next-sequence {display:flex; flex-direction:column; gap:20px;}
+.next-sequence[hidden],.next-buttons[hidden],.conversation-buttons[hidden] {display:none;}
+.short-visitor {width:auto; max-width:88%;}
+.video-bubble video {display:block; width:100%; aspect-ratio:16/9; border-radius:13px; background:#040507;}
+.info-title {font-size:12px; font-weight:900; color:#ff003d; margin-bottom:7px;}
+.next-buttons {display:flex; justify-content:center;}
+.next-buttons .primary-action {width:min(100%, 330px);}
+@media(max-width:540px){.next-sequence{gap:16px;}}

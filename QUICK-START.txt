@@ -1,0 +1,56 @@
+⚡ QUICK START - 10 MINUTOS ATÉ FUNCIONAR
+
+1️⃣  COPIE OS ARQUIVOS PARA SEU PROJETO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Copie todos os arquivos deste diretório para seu projeto.
+
+
+2️⃣  OBTENHA A CHAVE DA API (5 MINUTOS)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Acesse: https://docs.freefirecommunity.com/
+2. Faça login ou crie conta
+3. Vá em "API Keys" ou "Applications"
+4. Clique em "Create New" ou "New Key"
+5. Copie a chave (guarde bem!)
+
+
+3️⃣  CONFIGURE NO NETLIFY (3 MINUTOS)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Opção A - Via Dashboard (Recomendado):
+  1. Acesse: https://app.netlify.com
+  2. Clique no seu site
+  3. Build & Deploy → Environment
+  4. Clique "Edit variables"
+  5. Adicione:
+     Key: FREEFIRE_API_KEY
+     Value: sua_chave_aqui
+  6. Clique "Save"
+
+Opção B - Via netlify.toml:
+  Adicione ao arquivo:
+  [build.environment]
+  FREEFIRE_API_KEY = "sua_chave_aqui"
+
+
+4️⃣  TESTE LOCALMENTE (2 MINUTOS)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+npm ci
+netlify dev
+
+Acesse: http://localhost:8888/verify/
+Digite seu ID do Free Fire
+Clique "BUSCAR"
+
+
+5️⃣  DEPLOY (NÃO PRECISA FAZER NADA!)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+git add .
+git commit -m "Integração API Free Fire Community"
+git push origin main
+
+✨ Netlify fará deploy automático!
+
+
+🎉 PRONTO! TUDO FUNCIONANDO!
+
+Próximo: Leia LEIA-ME-PRIMEIRO.md para detalhes
