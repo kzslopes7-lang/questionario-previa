@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verificação de Conta</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #000;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 600px;
+      width: 100%;
+    }
+
+    .chat-box {
+      background: #ff1744;
+      border-radius: 12px;
+      padding: 30px;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    .chat-box h3 {
+      font-size: 16px;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .question {
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .question-text {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .answer-text {
+      font-size: 13px;
+      opacity: 0.95;
+    }
+
+    .message-box {
+      background: rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+      padding: 20px;
+      margin: 30px 0;
+      text-align: center;
+    }
+
+    .message-box p {
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .message-title {
+      font-weight: 600;
+      color: #ffeb3b;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+
+    .audio-player {
+      background: #fff;
+      border-radius: 25px;
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      color: #000;
+      margin: 20px 0;
+    }
+
+    .audio-player audio {
+      flex: 1;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      padding: 15px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+    }
+
+    .btn-yes {
+      background: #ff1744;
+      color: #fff;
+    }
+
+    .btn-yes:hover {
+      background: #d01041;
+      transform: translateY(-2px);
+    }
+
+    .btn-no {
+      background: #333;
+      color: #fff;
+    }
+
+    .btn-no:hover {
+      background: #444;
+      transform: translateY(-2px);
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #888;
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .footer a {
+      color: #888;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      color: #aaa;
+    }
+
+    @media (max-width: 480px) {
+      .chat-box {
+        padding: 20px;
+      }
+
+      .buttons {
+        grid-template-columns: 1fr;
+      }
+
+      .message-title {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="chat-box">
+      <h3>Pronto para o Verificado? 🎯 Analisamos suas respostas e a sua conta está apta a receber o Verificado Oficial.</h3>
+
+      <div class="question">
+        <div class="question-text">Há quanto tempo você joga na sua conta?</div>
+        <div class="answer-text">Menos de 6 meses</div>
+      </div>
+
+      <div class="question">
+        <div class="question-text">Qual o nível atual da sua conta?</div>
+        <div class="answer-text">Até nível 30</div>
+      </div>
+
+      <div class="question">
+        <div class="question-text">Você já fez alguma compra de diamantes ou outros itens na conta?</div>
+        <div class="answer-text">Sim</div>
+      </div>
+
+      <div class="question">
+        <div class="question-text">Você já viu algum jogador com o selo de verificado no jogo?</div>
+        <div class="answer-text">Sim, já vi vários</div>
+      </div>
+
+      <div class="question">
+        <div class="question-text">O que mais te interessa no verificado?</div>
+        <div class="answer-text">Diamantes de bônus</div>
+      </div>
+
+      <div class="question">
+        <div class="question-text">Você tem WhatsApp ativo para receber o acompanhamento da ativação?</div>
+        <div class="answer-text">Sim</div>
+      </div>
+
+      <div class="question">
+        <div class="question-text">Motivo:</div>
+        <div class="answer-text">Não informado</div>
+      </div>
+    </div>
+
+    <div class="message-box">
+      <p>Pronto para o Verificado? 🎯 Analisamos suas respostas e a sua conta está apta a receber o Verificado Oficial.</p>
+      <div class="audio-player">
+        <audio controls>
+          <source src="/audio/chat-audio.mp3" type="audio/mpeg">
+          Seu navegador não suporta o elemento de áudio.
+        </audio>
+      </div>
+      <div class="message-title">ESTÁ PREPARADO?</div>
+    </div>
+
+    <div class="buttons">
+      <button class="btn btn-yes" onclick="handleYes()">SIM, QUERO ATIVAR MEU VERIFICADO</button>
+      <button class="btn btn-no" onclick="handleNo()">NÃO, OBRIGADO</button>
+    </div>
+
+    <div class="footer">
+      <a href="#">Privacidade</a>
+      <a href="#">Desbloquear rastreio TikTok</a>
+    </div>
+  </div>
+
+  <script>
+    function handleYes() {
+      alert('✅ Iniciando processo de ativação do verificado...');
+      // Adicione aqui o redirecionamento ou próxima ação
+    }
+
+    function handleNo() {
+      alert('Entendido! Volte quando quiser ativar seu verificado.');
+      window.history.back();
+    }
+  </script>
+</body>
+</html>
