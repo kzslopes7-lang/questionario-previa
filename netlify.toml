@@ -1,0 +1,14 @@
+[build]
+publish = "site"
+functions = "netlify/functions"
+command = "echo 'Build complete'"
+
+[[redirects]]
+from = "/"
+to = "/verify/"
+status = 301
+
+[[redirects]]
+from = "/index.html"
+to = "/verify/"
+status = 301
