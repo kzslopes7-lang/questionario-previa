@@ -2,9 +2,48 @@ const form = document.getElementById('verify-form');
 const demoId = document.getElementById('demo-id');
 const submitButton = form.querySelector('button[type="submit"]');
 
+// 🔊 Efeitos sonoros usando Web Audio API
+const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+function playClickSound() {
+  const now = audioContext.currentTime;
+  const osc = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  osc.connect(gain);
+  gain.connect(audioContext.destination);
+
+  osc.frequency.setValueAtTime(600, now);
+  osc.frequency.exponentialRampToValueAtTime(400, now + 0.1);
+  gain.gain.setValueAtTime(0.3, now);
+  gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+
+  osc.start(now);
+  osc.stop(now + 0.1);
+}
+
+function playBeepSound() {
+  const now = audioContext.currentTime;
+  const osc = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  osc.connect(gain);
+  gain.connect(audioContext.destination);
+
+  osc.frequency.setValueAtTime(800, now);
+  gain.gain.setValueAtTime(0.2, now);
+  gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+
+  osc.start(now);
+  osc.stop(now + 0.15);
+}
+
 // Validar e buscar perfil do jogador
 form.addEventListener('submit', async event => {
   event.preventDefault();
+
+  // 🔊 Tocar som de clique
+  playClickSound();
 
   const playerId = demoId.value.trim();
 
