@@ -23,6 +23,7 @@
         <div class="response-head"><span class="response-label"><span class="clock-icon" aria-hidden="true">◷</span> Tempo para responder</span><span class="response-clock" id="response-clock" aria-label="Tempo restante">00:30</span></div>
         <div class="response-track" role="progressbar" id="response-track" aria-label="Tempo restante" aria-valuemin="0" aria-valuemax="30" aria-valuenow="30"><span id="response-fill"></span></div>
         <p class="response-note" id="response-note">Você pode responder mesmo quando o tempo terminar.</p>
+        <button type="button" id="sound-toggle" class="sound-toggle" aria-pressed="false">Ativar som</button>
       </div>
       <h1 class="font-display text-3xl font-black leading-tight sm:text-4xl">ATIVE SEU VERIFICADO <span class="text-brand">AGORA</span></h1>
       <p class="mt-2 text-sm text-muted-foreground">Consulte os requisitos de candidatura. A ativação do selo oficial depende da aprovação da Garena.</p>
@@ -42,6 +43,8 @@
     <p class="mx-auto mt-6 max-w-lg text-center text-xs text-muted-foreground">Prévia de questionário. Os benefícios dependem das regras oficiais e da aprovação da Garena. As respostas ficam neste navegador. O contador usa uma identificação aleatória de sessão com validade de dois minutos.</p>
   </main>
 </div>
+<audio id="answer-click-audio" preload="auto" src="media/answer-click-CcEIhBW_.mp3" hidden></audio>
+<audio id="answer-timer-audio" preload="auto" src="media/answer-timer-M259grGu.mp3" hidden></audio>
 <script src="questionario.js" defer></script>
 <script src="presence.js" defer></script>
 </body>

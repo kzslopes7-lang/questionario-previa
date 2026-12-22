@@ -55,6 +55,41 @@ let current = 0;
 const selectedAnswers = [];
 const responseDuration = 30;
 let responseStart = Date.now();
+const clickAudio = byId('answer-click-audio');
+const timerAudio = byId('answer-timer-audio');
+const soundToggle = byId('sound-toggle');
+let soundEnabled = false;
+function setSoundEnabled(enabled) {
+  soundEnabled = enabled;
+  soundToggle.textContent = enabled ? 'Desativar som' : 'Ativar som';
+  soundToggle.setAttribute('aria-pressed', String(enabled));
+  if (!enabled) { timerAudio.pause(); clickAudio.pause(); }
+}
+function playClick() {
+  if (!soundEnabled) return;
+  clickAudio.currentTime = 0;
+  clickAudio.play().catch(() => {});
+}
+function syncTimerAudio() {
+  const elapsed = (Date.now() - responseStart) / 1000;
+  if (!soundEnabled || document.hidden || current === questions.length || elapsed >= responseDuration) {
+    timerAudio.pause();
+    return;
+  }
+  if (timerAudio.paused) {
+    if (Number.isFinite(timerAudio.duration) && Math.abs(timerAudio.currentTime - elapsed) > 1) {
+      timerAudio.currentTime = Math.min(elapsed, timerAudio.duration);
+    }
+    timerAudio.play().catch(() => setSoundEnabled(false));
+  }
+}
+soundToggle.addEventListener('click', () => {
+  setSoundEnabled(!soundEnabled);
+  if (soundEnabled) { playClick(); syncTimerAudio(); }
+});
+document.addEventListener('visibilitychange', syncTimerAudio);
+// Try the reference timer on page load. Autoplay restrictions leave the manual control available.
+setSoundEnabled(true);
 function updateClock() {
   const elapsed = Math.floor((Date.now() - responseStart) / 1000);
   const remaining = current === questions.length ? 0 : Math.max(0, responseDuration - elapsed);
@@ -62,6 +97,7 @@ function updateClock() {
   byId('response-clock').textContent = `00:${seconds}`;
   byId('response-fill').style.width = `${(remaining / responseDuration) * 100}%`;
   byId('response-track').setAttribute('aria-valuenow', String(remaining));
+  syncTimerAudio();
   byId('response-note').textContent = remaining === 0
     ? 'Você ainda pode responder normalmente.'
     : 'Você pode responder mesmo quando o tempo terminar.';
@@ -69,6 +105,8 @@ function updateClock() {
 setInterval(updateClock, 1000);
 function render() {
   const finished = current === questions.length;
+  timerAudio.pause();
+  timerAudio.currentTime = 0;
   responseStart = Date.now();
   updateClock();
   byId('question').hidden = finished;
@@ -92,6 +130,7 @@ function render() {
     input.value = option;
     input.className = 'size-4 shrink-0 accent-brand';
     input.addEventListener('change', () => {
+      playClick();
       selectedAnswers[current] = { question: title, answer: option };
       current++;
       if (current === questions.length) {
@@ -104,6 +143,7 @@ function render() {
   }));
 }
 byId('restart').addEventListener('click', () => {
+  playClick();
   current = 0;
   selectedAnswers.length = 0;
   try { sessionStorage.removeItem('questionnaire-summary'); } catch {}
