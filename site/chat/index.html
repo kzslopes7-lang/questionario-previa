@@ -29,54 +29,60 @@
 
     .chat-box {
       background: #ff1744;
-      border-radius: 12px;
-      padding: 30px;
+      border-radius: 20px;
+      padding: 25px;
       margin-bottom: 30px;
-      line-height: 1.6;
+      line-height: 1.8;
+      font-size: 13px;
     }
 
-    .chat-box h3 {
-      font-size: 16px;
-      margin-bottom: 20px;
-      font-weight: 600;
+    .chat-greeting {
+      margin-bottom: 25px;
+      font-weight: 500;
     }
 
     .question {
       margin-bottom: 20px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .question-text {
       font-weight: 600;
-      font-size: 14px;
+      font-size: 13px;
     }
 
     .answer-text {
       font-size: 13px;
-      opacity: 0.95;
+      font-weight: 400;
     }
 
     .message-box {
-      background: rgba(0, 0, 0, 0.1);
-      border-radius: 8px;
-      padding: 20px;
+      background: transparent;
+      border-radius: 0;
+      padding: 20px 0;
       margin: 30px 0;
-      text-align: center;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 15px;
     }
 
     .message-box p {
-      font-size: 14px;
-      margin-bottom: 15px;
+      font-size: 13px;
+      margin-bottom: 0;
+      color: #aaa;
+      flex: 1;
     }
 
     .message-title {
       font-weight: 600;
-      color: #ffeb3b;
+      color: #ff1744;
       text-transform: uppercase;
-      margin-bottom: 20px;
-      font-size: 16px;
+      margin: 15px 0 15px 0;
+      font-size: 12px;
+      letter-spacing: 1px;
     }
 
     .audio-player {
@@ -106,12 +112,14 @@
     .btn {
       padding: 15px 20px;
       border: none;
-      border-radius: 8px;
-      font-size: 14px;
+      border-radius: 12px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       text-transform: uppercase;
       transition: all 0.3s ease;
+      font-style: italic;
+      letter-spacing: 0.5px;
     }
 
     .btn-yes {
@@ -121,17 +129,15 @@
 
     .btn-yes:hover {
       background: #d01041;
-      transform: translateY(-2px);
     }
 
     .btn-no {
       background: #333;
-      color: #fff;
+      color: #ccc;
     }
 
     .btn-no:hover {
       background: #444;
-      transform: translateY(-2px);
     }
 
     .footer {
@@ -171,7 +177,7 @@
 <body>
   <div class="container">
     <div class="chat-box">
-      <h3>Pronto para o Verificado? 🎯 Analisamos suas respostas e a sua conta está apta a receber o Verificado Oficial.</h3>
+      <div class="chat-greeting">Olá, equipe @misticoff_official.</div>
 
       <div class="question">
         <div class="question-text">Há quanto tempo você joga na sua conta?</div>
@@ -210,14 +216,16 @@
     </div>
 
     <div class="message-box">
-      <p>Pronto para o Verificado? 🎯 Analisamos suas respostas e a sua conta está apta a receber o Verificado Oficial.</p>
-      <div class="audio-player">
-        <audio controls>
-          <source src="/audio/chat-audio.mp3" type="audio/mpeg">
-          Seu navegador não suporta o elemento de áudio.
-        </audio>
-      </div>
-      <div class="message-title">ESTÁ PREPARADO?</div>
+      <p>Pronto para o Verificado? 🎯 Analisamos as suas respostas e a sua conta está apta a receber o Verificado Oficial.</p>
+    </div>
+
+    <div class="message-title">ESTÁ PREPARADO?</div>
+
+    <div class="audio-player">
+      <audio controls>
+        <source src="/audio/chat-audio.mp3" type="audio/mpeg">
+        Seu navegador não suporta o elemento de áudio.
+      </audio>
     </div>
 
     <div class="buttons">
