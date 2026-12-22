@@ -58,12 +58,18 @@ let responseStart = Date.now();
 const clickAudio = byId('answer-click-audio');
 const timerAudio = byId('answer-timer-audio');
 const soundToggle = byId('sound-toggle');
-let soundEnabled = false;
+let soundEnabled = true;
+let autoplayBlocked = false;
+let timerPlayPending = false;
 function setSoundEnabled(enabled) {
   soundEnabled = enabled;
-  soundToggle.textContent = enabled ? 'Desativar som' : 'Ativar som';
-  soundToggle.setAttribute('aria-pressed', String(enabled));
+  updateSoundControl();
   if (!enabled) { timerAudio.pause(); clickAudio.pause(); }
+}
+function updateSoundControl() {
+  const playingSound = soundEnabled && !autoplayBlocked;
+  soundToggle.textContent = playingSound ? 'Desativar som' : 'Ativar som';
+  soundToggle.setAttribute('aria-pressed', String(playingSound));
 }
 function playClick() {
   if (!soundEnabled) return;
@@ -76,18 +82,41 @@ function syncTimerAudio() {
     timerAudio.pause();
     return;
   }
-  if (timerAudio.paused) {
+  if (timerAudio.paused && !timerPlayPending && !autoplayBlocked) {
     if (Number.isFinite(timerAudio.duration) && Math.abs(timerAudio.currentTime - elapsed) > 1) {
       timerAudio.currentTime = Math.min(elapsed, timerAudio.duration);
     }
-    timerAudio.play().catch(() => setSoundEnabled(false));
+    timerPlayPending = true;
+    timerAudio.play().then(() => {
+      autoplayBlocked = false;
+      updateSoundControl();
+    }).catch(error => {
+      if (error.name === 'NotAllowedError') {
+        autoplayBlocked = true;
+        updateSoundControl();
+      }
+    }).finally(() => { timerPlayPending = false; });
   }
 }
 soundToggle.addEventListener('click', () => {
-  setSoundEnabled(!soundEnabled);
+  if (autoplayBlocked) {
+    autoplayBlocked = false;
+    setSoundEnabled(true);
+  } else {
+    setSoundEnabled(!soundEnabled);
+  }
   if (soundEnabled) { playClick(); syncTimerAudio(); }
 });
 document.addEventListener('visibilitychange', syncTimerAudio);
+// Browsers require a user gesture before sound. Keep the preference on so the first answer unlocks it.
+document.addEventListener('click', event => {
+  if (event.target.closest('#sound-toggle')) return;
+  if (soundEnabled && autoplayBlocked) {
+    autoplayBlocked = false;
+    updateSoundControl();
+    syncTimerAudio();
+  }
+});
 // Try the reference timer on page load. Autoplay restrictions leave the manual control available.
 setSoundEnabled(true);
 function updateClock() {
@@ -130,6 +159,10 @@ function render() {
     input.value = option;
     input.className = 'size-4 shrink-0 accent-brand';
     input.addEventListener('change', () => {
+      if (soundEnabled && autoplayBlocked) {
+        autoplayBlocked = false;
+        updateSoundControl();
+      }
       playClick();
       selectedAnswers[current] = { question: title, answer: option };
       current++;
@@ -137,6 +170,11 @@ function render() {
         try { sessionStorage.setItem('questionnaire-summary', JSON.stringify(selectedAnswers)); } catch {}
       }
       render();
+      if (current === questions.length) {
+        setTimeout(() => {
+          if (current === questions.length) window.location.assign('atendimento/');
+        }, 450);
+      }
     });
     label.append(input, document.createTextNode(option));
     return label;

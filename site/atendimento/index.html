@@ -22,16 +22,20 @@
   <main class="conversation-scroll" id="conversation-scroll" tabindex="0" aria-label="Conversa demonstrativa">
     <div class="conversation-content" id="messages" role="log" aria-live="polite">
       <article class="visitor-bubble" id="summary">
-        <p class="summary-label">Resumo local das respostas</p>
         <p>Olá, equipe @misticoff_oficial.</p>
         <div id="summary-answers"></div>
+        <div class="summary-question"><p>Motivo:</p><p>Não informado</p></div>
         <p class="summary-note">Prévia · respostas não enviadas</p>
       </article>
-      <div class="assistant-row">
+      <div class="assistant-row" id="typing-indicator" aria-live="polite" hidden>
+        <img src="../images/misticoff-avatar.jpg" alt="" class="avatar message-avatar">
+        <div class="assistant-bubble typing-bubble"><span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Preparando resposta automática...</span></div>
+      </div>
+      <div class="assistant-row" id="first-reply" hidden>
         <img src="../images/misticoff-avatar.jpg" alt="" class="avatar message-avatar">
         <div class="assistant-bubble">Pronto para conhecer os requisitos do Verificado? 🔴 O questionário informa seus interesses. A avaliação e a aprovação do selo oficial são realizadas pela Garena.</div>
       </div>
-      <div class="assistant-row">
+      <div class="assistant-row" id="first-audio" hidden>
         <img src="../images/misticoff-avatar.jpg" alt="" class="avatar message-avatar">
         <div class="assistant-bubble audio-bubble">
           <h2>ESTÁ PREPARADO?</h2>
@@ -83,7 +87,7 @@
     </div>
   </main>
   <footer class="conversation-footer">
-    <div class="conversation-buttons">
+    <div class="conversation-buttons" id="first-actions" hidden>
       <button type="button" class="primary-action" id="continue">SIM, QUERO CONHECER OS REQUISITOS</button>
       <a class="secondary-action" href="../">NÃO, OBRIGADO</a>
     </div>

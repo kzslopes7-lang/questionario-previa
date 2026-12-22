@@ -21,6 +21,28 @@ if (Array.isArray(answers) && answers.length === 6) {
   empty.textContent = 'Nenhuma resposta encontrada nesta sessão. Volte ao questionário para testar o fluxo completo.';
   summary.append(empty);
 }
+const scrollArea = document.getElementById('conversation-scroll');
+const typing = document.getElementById('typing-indicator');
+const firstReply = document.getElementById('first-reply');
+const firstAudio = document.getElementById('first-audio');
+const firstActions = document.getElementById('first-actions');
+function scrollToLatest() {
+  scrollArea.scrollTo({ top: scrollArea.scrollHeight, behavior: 'smooth' });
+}
+setTimeout(() => {
+  typing.hidden = false;
+  scrollToLatest();
+}, 600);
+setTimeout(() => {
+  typing.hidden = true;
+  firstReply.hidden = false;
+  scrollToLatest();
+}, 2000);
+setTimeout(() => {
+  firstAudio.hidden = false;
+  firstActions.hidden = false;
+  scrollToLatest();
+}, 2700);
 document.getElementById('continue').addEventListener('click', () => {
   const sequence = document.getElementById('next-message');
   sequence.hidden = false;
