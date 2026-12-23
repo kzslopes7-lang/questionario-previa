@@ -13,7 +13,10 @@
 .visitor-bubble { width:min(100%,512px); align-self:flex-end; border-radius:20px; padding:18px 17px 16px; background:#ff003c; color:white; box-shadow:0 0 21px #ff003c53; font-size:14px; line-height:1.7; }
 .summary-label { font-weight:800; font-size:11px; text-transform:uppercase; opacity:.9; margin-bottom:12px; }
 .summary-question { margin-top:24px; }
-.summary-note { font-size:11px; opacity:.85; text-align:right; margin-top:12px; }
+.summary-wrap { width:min(100%,512px); align-self:flex-end; }
+.summary-wrap .visitor-bubble { width:100%; }
+.summary-status { font-size:11px; color:#aab5c6; text-align:right; margin:0 4px 7px; }
+@media(max-width:540px){.summary-wrap{width:88%;}.summary-wrap .visitor-bubble{width:100%;}}
 .assistant-row { display:flex; align-items:flex-end; gap:8px; max-width:100%; }
 .assistant-row[hidden] { display:none; }
 .assistant-bubble { width:min(100%,512px); border:1px solid #29313d; border-radius:20px; padding:16px; background:rgba(4,6,8,.95); color:#f0f2f7; font-size:14px; line-height:1.6; }
